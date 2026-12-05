@@ -18,6 +18,13 @@ updates:
     schedule:
       interval: "monthly"
     target-branch: "alpha"
+    ignore:
+      # Version 10 needs conventional-changelog-writer 9, but the stable
+      # @semantic-release/release-notes-generator (14.x) still installs writer 8,
+      # and the release fails with "Missing helper". Lift this when
+      # release-notes-generator 15 is stable.
+      - dependency-name: "conventional-changelog-conventionalcommits"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     labels:
